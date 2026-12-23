@@ -21,7 +21,7 @@ jobs:
         platform:
           - linux/amd64
           - linux/arm64
-    runs-on: ubuntu-latest
+    runs-on: gcp-ubuntu-24-04
     steps:
       - name: Prepare
         run: |
@@ -77,7 +77,7 @@ jobs:
           retention-days: 1
 
   merge:
-    runs-on: ubuntu-latest
+    runs-on: gcp-ubuntu-24-04
     needs: build
     if: ${{ github.event_name == 'push' }}
     steps:
