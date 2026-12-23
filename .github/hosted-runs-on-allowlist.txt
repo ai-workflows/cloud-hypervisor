@@ -1,0 +1,2 @@
+# Hosted jobs still allowed (lanes-tracker#3314). Jobs holding the Tailscale key, an App key, AIS tokens or secrets, production authority and owner-class gates stay hosted until the deploy pool exists (lanes-tracker#2603); remove a line when its job moves.
+release.yaml::release

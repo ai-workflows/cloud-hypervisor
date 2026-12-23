@@ -1,0 +1,31 @@
+name: hosted-runs-on-guard
+
+# Refuses new GitHub-hosted runs-on labels (lanes-tracker#3314). The parsed jobs.*.runs-on must be a
+# self-hosted label such as gcp-ubuntu-24-04; the only hosted jobs left are listed in
+# .github/hosted-runs-on-allowlist.txt and move to the production deploy pool (lanes-tracker#2603).
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+      - '.github/hosted-runs-on-allowlist.txt'
+      - 'scripts/check-hosted-runs-on.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/**'
+      - '.github/hosted-runs-on-allowlist.txt'
+      - 'scripts/check-hosted-runs-on.py'
+
+permissions:
+  contents: read
+
+jobs:
+  hosted-runs-on:
+    runs-on: gcp-ubuntu-24-04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -c 'import yaml' 2>/dev/null || python3 -m pip install --quiet pyyaml
+      - run: python3 scripts/check-hosted-runs-on.py
